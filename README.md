@@ -1,52 +1,47 @@
-# Multi-Site Enterprise Network Infrastructure
+# Secure Branch WAN Edge Services
 
-**NJIT IT491 | Cisco CCNA-05 | Fall 2026**
+**NJIT IT491 · Team CCNA-05 · Fall 2026**
 
-A team capstone simulating secure enterprise connectivity between a headquarters and two branch offices using Cisco Packet Tracer. This personal fork preserves the team's original configuration checkpoints and highlights my contributions for portfolio review.
+A simulated enterprise WAN connecting headquarters and two branch offices with secure connectivity, traffic management and redundant branch WAN paths.
 
-## Architecture
+## Network architecture
 
 ```mermaid
 flowchart LR
-  HQ[HQ: Users / Servers / Voice VLANs] --- R[HQ edge router]
-  R --- WAN[Simulated ISP infrastructure]
-  WAN --- B1[Branch 1]
-  WAN --- B2[Branch 2]
-  R -. IPsec VPN .- B1
-  R -. IPsec VPN .- B2
+  BR2[Branch 2] --- A[ISP-A]
+  BR2 --- B[ISP-B]
+  BR1[Branch 1] --- A
+  BR1 --- B
+  A --- I[Simulated Internet]
+  B --- I
+  A --- HQ[HQ edge router]
+  HQ --- DS[HQ distribution switch]
+  DS --- SW[HQ access switch]
+  SW --- LAN[Users / Servers / Voice]
 ```
 
-Conceptual diagram, not a physical deployment or exact port map.
+Conceptual view. Actual Packet Tracer topology screenshot is pending upload.
+
+## My role — Pablo Azogue | Network Security & VPN
+
+- Contributed to site-to-site IPsec configuration, crypto policies and traffic filtering.
+- Verified branch-to-HQ connectivity and VPN security associations.
+- Collected technical evidence, troubleshot network behavior and presented team results.
 
 ## Team implementation
 
-- VLAN segmentation and inter-VLAN routing
-- Site-to-site IPsec VPNs between HQ and branches
-- NAT/PAT with VPN traffic exemption
-- WAN redundancy using primary and backup routes
-- QoS classification, marking and WAN queuing
-- Access control lists and edge filtering
+VLAN segmentation, inter-VLAN routing, IPsec VPNs, NAT/PAT and VPN exemption, QoS marking and queuing, ACLs, static routing and branch WAN failover.
 
-## My contributions — Pablo Azogue
+## Explore
 
-- IPsec verification and evidence collection
-- Branch connectivity and application-access testing
-- Troubleshooting and documenting observed network behavior
-- Presenting implementation and verification results as part of the team
+- [Final build](packet-tracer/final/wk8-freeze-final-fix.pkt) — identified in the master evidence document.
+- [Earlier final freeze](packet-tracer/final/wk8-freeze-final.pkt)
+- [Development checkpoints](packet-tracer/checkpoints/)
+- [Technical overview](documentation/project-overview.md)
+- [Validation evidence and limitations](documentation/validation-results.md)
 
-## Explore the project
-
-- [Week 8 final freeze fix](wk8-freeze-final-fix.pkt) — latest-named final candidate; exact submitted version not independently confirmed.
-- [Week 8 final freeze](wk8-freeze-final.pkt)
-- [IPsec configuration checkpoint](wk4-IPsec-Config-Checkpoint.pkt)
-- [WAN failover checkpoint](wk7-failover-checkpoint.pkt)
-
-Open a downloaded `.pkt` file using a compatible version of Cisco Packet Tracer. Review the topology and use relevant IOS show commands to inspect routing, VLANs, IPsec security associations and QoS. The files are educational simulations, not production-ready configurations.
-
-## Skills demonstrated
-
-Cisco IOS, routing and switching, network segmentation, secure connectivity, infrastructure reliability, troubleshooting, verification and technical documentation. These skills transfer to enterprise infrastructure and regulated manufacturing IT; this project does not claim pharmaceutical or GxP validation experience.
+Download a .pkt file and open it in Cisco Packet Tracer. This is an educational simulation, not a production configuration. Existing lab files may contain demonstration credentials; never reuse them.
 
 ## Attribution
 
-Team project originally hosted at [kh465/IT491-CiscoT1](https://github.com/kh465/IT491-CiscoT1). This fork documents my individual contributions while crediting the team's shared implementation. Existing project files are preserved. No upstream changes are intended.
+Team project originally hosted at [kh465/IT491-CiscoT1](https://github.com/kh465/IT491-CiscoT1). Team: Holden Riefenstahl (PM), Pablo Azogue, Keven Henriques and Anass Quaye. Sponsor: Richard Thompson. This personal fork preserves the team's work and highlights my individual contributions.
