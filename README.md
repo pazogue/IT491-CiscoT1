@@ -34,10 +34,6 @@ Conceptual diagram, not a physical deployment or exact port map.
 - Troubleshooting and documenting observed network behavior
 - Presenting implementation and verification results as part of the team
 
-## Verification highlights
-
-The team's capstone presentation reported 13 of 15 tests passed. In my Branch 1 verification, access to HQ servers was demonstrated with ICMP and HTTP/HTTPS tests. IPsec encapsulation counters increased from 103 to 137 and decapsulation counters from 21 to 43 during testing, supporting evidence of encrypted tunnel traffic. These are reported capstone observations, not a fresh execution of the simulation.
-
 ## Explore the project
 
 - [Week 8 final freeze fix](wk8-freeze-final-fix.pkt) — latest-named final candidate; exact submitted version not independently confirmed.
